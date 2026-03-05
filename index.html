@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSM Tech Repair • Chișinău</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --accent: 34 211 238;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: rgb(103 232 249);
+            transform: translateY(-2px);
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 0 25px -5px rgb(34 211 238);
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 15px -3px rgb(34 211 238);
+        }
+
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, rgb(34 211 238), transparent);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 800ms cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu {
+            animation: slideDown 0.4s ease forwards;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tech-grid {
+            background-image: 
+                linear-gradient(to right, rgba(103, 232, 249, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(103, 232, 249, 0.08) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-zinc-100 overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/70 backdrop-blur-lg border-b border-zinc-800">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-6 py-5 flex items-center justify-between">
+                <!-- LEFT LINKS -->
+                <div class="hidden md:flex items-center gap-x-10 text-sm font-medium">
+                    <a href="#servicii" onclick="smoothScrollTo('servicii')" class="nav-link text-zinc-300 hover:text-cyan-300">SERVICII</a>
+                    <a href="#accesorii" onclick="smoothScrollTo('accesorii')" class="nav-link text-zinc-300 hover:text-cyan-300">ACCESORII</a>
+                </div>
+
+                <!-- CENTER LOGO -->
+                <div class="flex-1 flex justify-center">
+                    <div onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+                         class="flex items-center gap-x-3 cursor-pointer group">
+                        <div class="w-9 h-9 bg-cyan-400 rounded-2xl flex items-center justify-center shadow-inner group-active:scale-95 transition">
+                            <span class="text-zinc-950 text-2xl leading-none mt-0.5">📱</span>
+                        </div>
+                        <div class="logo-font tracking-tighter">
+                            <span class="text-3xl font-semibold text-white">GSM</span>
+                            <span class="text-3xl font-semibold text-cyan-400">TECH</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT LINKS -->
+                <div class="hidden md:flex items-center gap-x-10 text-sm font-medium">
+                    <a href="#despre" onclick="smoothScrollTo('despre')" class="nav-link text-zinc-300 hover:text-cyan-300">DESPRE</a>
+                    <a href="#contact" onclick="smoothScrollTo('contact')" class="nav-link text-zinc-300 hover:text-cyan-300">CONTACT</a>
+                </div>
+
+                <!-- HAMBURGER -->
+                <button id="hamburger-btn"
+                        class="md:hidden w-11 h-11 flex items-center justify-center text-cyan-400 hover:text-white transition-colors">
+                    <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-zinc-800 py-6 px-6 mobile-menu">
+            <div class="flex flex-col gap-y-6 text-lg font-medium">
+                <a href="#servicii" onclick="toggleMobileMenu()" class="py-2 text-zinc-300 hover:text-cyan-300 transition">Servicii</a>
+                <a href="#accesorii" onclick="toggleMobileMenu()" class="py-2 text-zinc-300 hover:text-cyan-300 transition">Accesorii</a>
+                <a href="#despre" onclick="toggleMobileMenu()" class="py-2 text-zinc-300 hover:text-cyan-300 transition">Despre Noi</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-2 text-zinc-300 hover:text-cyan-300 transition">Contact</a>
+                
+                <div class="pt-6 border-t border-zinc-700">
+                    <a href="tel:+37369123456" 
+                       onclick="toggleMobileMenu()"
+                       class="flex items-center justify-center gap-x-3 bg-cyan-400 text-zinc-950 py-5 rounded-3xl font-semibold text-lg active:scale-95 transition">
+                        <span>SUNĂ ACUM</span>
+                        <span class="text-2xl">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="hero" class="hero-bg min-h-screen flex items-center relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-zinc-950/30 to-zinc-950"></div>
+        
+        <div class="max-w-screen-2xl mx-auto px-6 pt-20 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md text-xs tracking-[2px] font-medium px-6 py-3 rounded-3xl border border-white/20 mb-8">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    CHIȘINĂU • MOLDOVA
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-semibold leading-none tracking-tighter logo-font mb-6">
+                    REPARAȚII<br>
+                    <span class="text-cyan-400">RAPIDE</span> &amp;<br>
+                    PROFESIONALE
+                </h1>
+                
+                <p class="text-2xl text-zinc-400 max-w-md mb-12">
+                    Telefoane • Tablete • Laptopuri • Accesorii
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-4">
+                    <button onclick="smoothScrollTo('contact')" 
+                            class="px-10 py-6 bg-cyan-400 hover:bg-cyan-300 transition-all text-zinc-950 rounded-3xl font-semibold text-xl flex items-center gap-x-3 shadow-xl shadow-cyan-500/30">
+                        <span>CONTACTEAZĂ-NE</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                    
+                    <button onclick="smoothScrollTo('servicii')" 
+                            class="px-8 py-6 border border-white/40 hover:border-white/80 transition-all rounded-3xl font-medium text-lg">
+                        VEZI SERVICII
+                    </button>
+                </div>
+                
+                <div class="mt-16 flex items-center gap-x-8 text-sm">
+                    <div class="flex items-center gap-x-3">
+                        <div class="flex -space-x-4">
+                            <div class="w-6 h-6 bg-zinc-700 border-2 border-zinc-950 rounded-2xl flex items-center justify-center text-[10px]">✓</div>
+                        </div>
+                        <div>
+                            <div class="text-emerald-400 text-xs">GARANTIE</div>
+                            <div class="font-medium">12 luni</div>
+                        </div>
+                    </div>
+                    <div class="h-8 w-px bg-white/10"></div>
+                    <div>
+                        <div class="text-xs text-zinc-400">Timp mediu de reparație</div>
+                        <div class="font-mono text-cyan-300 text-xl font-semibold">45 MIN</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HERO RIGHT INDICATOR -->
+        <div class="hidden xl:flex absolute bottom-12 right-12 bg-zinc-900/70 backdrop-blur-xl px-6 py-4 rounded-3xl border border-cyan-400/30 items-center gap-x-4">
+            <div class="text-right">
+                <div class="text-xs tracking-widest">DIAGNOSTIC</div>
+                <div class="text-cyan-400 font-medium">GRATUIT</div>
+            </div>
+            <div class="w-px h-10 bg-white/10"></div>
+            <div onclick="smoothScrollTo('contact')" class="cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17 13l-5 5m0 0l-5-5m5 5V6" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- SCROLL INDICATOR -->
+        <div class="absolute bottom-10 left-1/2 hidden md:flex flex-col items-center">
+            <div class="text-[10px] tracking-[1px] font-medium text-zinc-400 mb-3">SCROLL</div>
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-cyan-400 to-transparent"></div>
+        </div>
+    </header>
+
+    <!-- SERVICES SECTION -->
+    <section id="servicii" class="py-24 bg-zinc-900">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <!-- HEADER -->
+            <div class="flex flex-col items-center text-center mb-16">
+                <span class="px-5 py-2 bg-cyan-400/10 text-cyan-400 text-xs font-medium tracking-widest rounded-3xl">EXPERTIZĂ TEHNICĂ</span>
+                <h2 class="text-5xl font-semibold tracking-tight mt-4">Serviciile noastre</h2>
+                <p class="max-w-md text-zinc-400 mt-3">Reparații de înaltă calitate cu piese originale</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="service-card bg-zinc-800 border border-zinc-700 hover:border-cyan-400/60 rounded-3xl p-8 fade-up">
+                    <div class="w-14 h-14 bg-cyan-400/10 rounded-2xl flex items-center justify-center mb-8">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276L20 10V18H4V6L8.553 3.724 12 6 15.447 3.724 20 6" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 18h18" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Înlocuire Display</h3>
+                    <p class="text-zinc-400">Schimbăm ecranele sparte sau defecte la toate modelele de telefoane și tablete cu piese originale.</p>
+                    <div class="mt-12 pt-8 border-t border-zinc-700 flex justify-between items-end">
+                        <div class="text-xs">
+                            <span class="block text-emerald-400">RAPID</span>
+                            <span class="text-zinc-500">30-60 min</span>
+                        </div>
+                        <span class="text-cyan-400 text-4xl font-light">01</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card bg-zinc-800 border border-zinc-700 hover:border-cyan-400/60 rounded-3xl p-8 fade-up">
+                    <div class="w-14 h-14 bg-cyan-400/10 rounded-2xl flex items-center justify-center mb-8">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15v4a2 2 0 002 2h14a2 2 0 002-2v-4M17 9l-5-5-5 5M12 4v12" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Schimbare Baterie</h3>
+                    <p class="text-zinc-400">Baterii noi de calitate premium care redau capacitatea inițială a dispozitivului tău.</p>
+                    <div class="mt-12 pt-8 border-t border-zinc-700 flex justify-between items-end">
+                        <div class="text-xs">
+                            <span class="block text-emerald-400">EFICIENT</span>
+                            <span class="text-zinc-500">1 oră</span>
+                        </div>
+                        <span class="text-cyan-400 text-4xl font-light">02</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card bg-zinc-800 border border-zinc-700 hover:border-cyan-400/60 rounded-3xl p-8 fade-up">
+                    <div class="w-14 h-14 bg-cyan-400/10 rounded-2xl flex items-center justify-center mb-8">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Reparații Placă Bază</h3>
+                    <p class="text-zinc-400">Micro-sudură și reparații la nivel de componentă pentru cele mai complexe defecțiuni.</p>
+                    <div class="mt-12 pt-8 border-t border-zinc-700 flex justify-between items-end">
+                        <div class="text-xs">
+                            <span class="block text-emerald-400">PROFESIONIST</span>
+                            <span class="text-zinc-500">2-4 ore</span>
+                        </div>
+                        <span class="text-cyan-400 text-4xl font-light">03</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card bg-zinc-800 border border-zinc-700 hover:border-cyan-400/60 rounded-3xl p-8 fade-up">
+                    <div class="w-14 h-14 bg-cyan-400/10 rounded-2xl flex items-center justify-center mb-8">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v-2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 0121 9z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Deblocare &amp; Software</h3>
+                    <p class="text-zinc-400">Deblocăm telefoanele, instalăm ROM-uri custom și rezolvăm probleme software.</p>
+                    <div class="mt-12 pt-8 border-t border-zinc-700 flex justify-between items-end">
+                        <div class="text-xs">
+                            <span class="block text-emerald-400">SIGUR</span>
+                            <span class="text-zinc-500">30 min</span>
+                        </div>
+                        <span class="text-cyan-400 text-4xl font-light">04</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="service-card bg-zinc-800 border border-zinc-700 hover:border-cyan-400/60 rounded-3xl p-8 col-span-1 md:col-span-2 lg:col-span-1 fade-up">
+                    <div class="w-14 h-14 bg-emerald-400/10 rounded-2xl flex items-center justify-center mb-8">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 01-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Diagnostic Gratuit</h3>
+                    <p class="text-zinc-400">Evaluăm gratuit starea dispozitivului tău și îți oferim soluția optimă.</p>
+                    <div class="mt-auto pt-16">
+                        <span class="inline-block bg-emerald-400 text-zinc-950 text-xs font-bold px-6 py-2.5 rounded-3xl">FĂRĂ COST</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCESSORIES SECTION -->
+    <section id="accesorii" class="py-24 tech-grid">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex justify-between items-baseline mb-12">
+                <div>
+                    <span class="uppercase text-xs tracking-widest font-medium text-cyan-300">Magazin</span>
+                    <h2 class="text-5xl font-semibold tracking-tighter">Accesorii</h2>
+                </div>
+                <a href="#contact" onclick="smoothScrollTo('contact')" 
+                   class="hidden md:flex items-center gap-x-2 text-sm group">
+                    <span class="group-hover:underline">Vezi toate în magazin</span>
+                    <span class="block w-8 h-px bg-current"></span>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <!-- Accessory 1 -->
+                <div class="group bg-zinc-900 rounded-3xl overflow-hidden border border-transparent hover:border-cyan-400/30 transition-all">
+                    <div class="h-52 bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center text-7xl transition-all group-hover:scale-110">
+                        📲
+                    </div>
+                    <div class="p-6">
+                        <div class="font-medium">Huse de protecție</div>
+                        <div class="text-xs text-zinc-400 mt-1">Pentru toate modelele</div>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-emerald-400 text-xs font-medium">STOC DISPONIBIL</span>
+                            <button onclick="showToast('Produsul este disponibil în magazin')" 
+                                    class="text-xs bg-white/5 hover:bg-white/10 transition px-4 py-2 rounded-2xl">În magazin</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessory 2 -->
+                <div class="group bg-zinc-900 rounded-3xl overflow-hidden border border-transparent hover:border-cyan-400/30 transition-all">
+                    <div class="h-52 bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center text-7xl transition-all group-hover:scale-110">
+                        🛡️
+                    </div>
+                    <div class="p-6">
+                        <div class="font-medium">Folii sticlă securizată</div>
+                        <div class="text-xs text-zinc-400 mt-1">Anti-amprentă • 9H</div>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-emerald-400 text-xs font-medium">STOC DISPONIBIL</span>
+                            <button onclick="showToast('Produsul este disponibil în magazin')" 
+                                    class="text-xs bg-white/5 hover:bg-white/10 transition px-4 py-2 rounded-2xl">În magazin</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessory 3 -->
+                <div class="group bg-zinc-900 rounded-3xl overflow-hidden border border-transparent hover:border-cyan-400/30 transition-all">
+                    <div class="h-52 bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center text-7xl transition-all group-hover:scale-110">
+                        ⚡
+                    </div>
+                    <div class="p-6">
+                        <div class="font-medium">Încărcătoare rapide</div>
+                        <div class="text-xs text-zinc-400 mt-1">PD • QC 3.0</div>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-emerald-400 text-xs font-medium">STOC DISPONIBIL</span>
+                            <button onclick="showToast('Produsul este disponibil în magazin')" 
+                                    class="text-xs bg-white/5 hover:bg-white/10 transition px-4 py-2 rounded-2xl">În magazin</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessory 4 -->
+                <div class="group bg-zinc-900 rounded-3xl overflow-hidden border border-transparent hover:border-cyan-400/30 transition-all">
+                    <div class="h-52 bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center text-7xl transition-all group-hover:scale-110">
+                        🎧
+                    </div>
+                    <div class="p-6">
+                        <div class="font-medium">Căști wireless</div>
+                        <div class="text-xs text-zinc-400 mt-1">Bluetooth 5.3</div>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-emerald-400 text-xs font-medium">STOC DISPONIBIL</span>
+                            <button onclick="showToast('Produsul este disponibil în magazin')" 
+                                    class="text-xs bg-white/5 hover:bg-white/10 transition px-4 py-2 rounded-2xl">În magazin</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessory 5 -->
+                <div class="group bg-zinc-900 rounded-3xl overflow-hidden border border-transparent hover:border-cyan-400/30 transition-all">
+                    <div class="h-52 bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center text-7xl transition-all group-hover:scale-110">
+                        🔌
+                    </div>
+                    <div class="p-6">
+                        <div class="font-medium">Cabluri USB-C</div>
+                        <div class="text-xs text-zinc-400 mt-1">Date + Încărcare</div>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-emerald-400 text-xs font-medium">STOC DISPONIBIL</span>
+                            <button onclick="showToast('Produsul este disponibil în magazin')" 
+                                    class="text-xs bg-white/5 hover:bg-white/10 transition px-4 py-2 rounded-2xl">În magazin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="despre" class="py-24 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <!-- LEFT -->
+                <div class="md:col-span-5 fade-up">
+                    <div class="sticky top-28">
+                        <div class="inline-flex items-center gap-2 bg-white/5 text-xs px-4 h-7 rounded-3xl">
+                            <span class="text-amber-400">★</span>
+                            <span class="font-medium">Din 2018</span>
+                        </div>
+                        <h2 class="text-5xl leading-none font-semibold tracking-tighter mt-5">Tehnologie avansată.<br>Încredere maximă.</h2>
+                        <p class="mt-8 text-zinc-400 text-lg">
+                            La GSM Tech Repair oferim servicii de reparații de top folosind echipamente moderne de diagnostic și piese de calitate superioară.
+                        </p>
+                        
+                        <div class="mt-12 grid grid-cols-2 gap-8">
+                            <div>
+                                <div class="text-5xl font-mono text-cyan-300">5000+</div>
+                                <div class="text-sm text-zinc-400">Dispozitive reparate</div>
+                            </div>
+                            <div>
+                                <div class="text-5xl font-mono text-cyan-300">98%</div>
+                                <div class="text-sm text-zinc-400">Rată de succes</div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="smoothScrollTo('contact')"
+                                class="mt-16 w-full py-6 text-lg font-medium border border-cyan-300 hover:bg-cyan-400 hover:text-zinc-950 transition-all rounded-3xl">
+                            Cunoaște-ne mai bine
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- RIGHT -->
+                <div class="md:col-span-7">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-zinc-900 p-8 rounded-3xl fade-up">
+                            <div class="uppercase text-xs mb-6 tracking-widest text-zinc-400">VALORI</div>
+                            <ul class="space-y-8">
+                                <li class="flex gap-x-4">
+                                    <span class="text-cyan-400 text-3xl">01</span>
+                                    <div>
+                                        <div class="font-semibold">Rapiditate</div>
+                                        <div class="text-sm text-zinc-400">Majoritatea reparațiilor se fac în aceeași zi</div>
+                                    </div>
+                                </li>
+                                <li class="flex gap-x-4">
+                                    <span class="text-cyan-400 text-3xl">02</span>
+                                    <div>
+                                        <div class="font-semibold">Transparență</div>
+                                        <div class="text-sm text-zinc-400">Prețuri corecte și fără surprize</div>
+                                    </div>
+                                </li>
+                                <li class="flex gap-x-4">
+                                    <span class="text-cyan-400 text-3xl">03</span>
+                                    <div>
+                                        <div class="font-semibold">Garanție</div>
+                                        <div class="text-sm text-zinc-400">Piese și manoperă garantate 12 luni</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-zinc-900 p-8 rounded-3xl fade-up">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="font-semibold text-lg">Echipă</div>
+                                        <div class="text-zinc-400 text-sm">5 tehnicieni certificați</div>
+                                    </div>
+                                    <div class="text-6xl text-zinc-700">👷‍♂️</div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-cyan-400 to-teal-300 text-zinc-950 p-8 rounded-3xl fade-up">
+                                <div class="text-6xl font-light">“</div>
+                                <div class="italic mt-2">
+                                    Cel mai bun service de telefoane din Chișinău. Au reparat telefonul meu în 40 de minute!
+                                </div>
+                                <div class="mt-8 text-xs font-medium">— Andrei P., client</div>
+                            </div>
+                            
+                            <div class="bg-zinc-900 p-8 rounded-3xl fade-up">
+                                <div class="text-sm text-zinc-400">Program de lucru</div>
+                                <div class="mt-3 flex flex-col gap-y-3 text-sm">
+                                    <div class="flex justify-between">
+                                        <span>Luni - Vineri</span>
+                                        <span class="font-medium">09:00 - 19:00</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Sâmbătă</span>
+                                        <span class="font-medium">09:00 - 17:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 bg-zinc-900">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-20">
+                <!-- CONTACT INFO -->
+                <div class="lg:col-span-5">
+                    <div class="max-w-xs">
+                        <span class="text-cyan-400 font-medium text-sm tracking-widest">NE GĂSEȘTI AICI</span>
+                        <h2 class="text-5xl font-semibold tracking-tighter leading-none mt-4">Hai să reparăm împreună</h2>
+                        
+                        <div class="mt-16 space-y-12">
+                            <!-- Phone -->
+                            <div>
+                                <a href="tel:+37369123456" class="flex items-center gap-x-7 group">
+                                    <div class="w-12 h-12 rounded-2xl bg-cyan-400 flex items-center justify-center text-3xl text-zinc-900 group-active:scale-90 transition-transform">📞</div>
+                                    <div>
+                                        <div class="uppercase text-xs text-zinc-400">Telefon</div>
+                                        <div class="text-3xl font-medium tracking-tighter text-white">+373 69 123 456</div>
+                                    </div>
+                                </a>
+                            </div>
+                            
+                            <!-- Address -->
+                            <div>
+                                <div class="flex items-center gap-x-7">
+                                    <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-3xl">📍</div>
+                                    <div>
+                                        <div class="uppercase text-xs text-zinc-400">Adresă</div>
+                                        <div class="text-xl font-medium">Str. Ștefan cel Mare 143</div>
+                                        <div class="text-zinc-400 text-sm">Chișinău, Republica Moldova</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Hours -->
+                            <div>
+                                <div class="flex items-center gap-x-7">
+                                    <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-3xl">🕒</div>
+                                    <div>
+                                        <div class="uppercase text-xs text-zinc-400">Program</div>
+                                        <div class="flex gap-x-8 text-sm">
+                                            <div>
+                                                <div class="font-medium">Luni - Vineri</div>
+                                                <div>09:00 - 19:00</div>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium">Sâmbătă</div>
+                                                <div>09:00 - 17:00</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="callNow()" 
+                                class="mt-20 bg-white text-zinc-900 w-full py-8 rounded-3xl font-semibold flex items-center justify-center gap-x-4 active:scale-95 transition">
+                            <span class="text-2xl">☎️</span>
+                            <span class="text-xl">SUNA ACUM</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- MAP -->
+                <div class="lg:col-span-7">
+                    <div class="bg-zinc-950 rounded-3xl overflow-hidden border border-zinc-700 shadow-2xl">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2276.065040028256!2d28.83601207641888!3d47.01045247103869!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40c97f1f3a3c6f85%3A0x4c8b8f0a6c8f8c8!2sStefan%20cel%20Mare%20Boulevard%2C%20Chi%C8%99in%C4%83u!5e0!3m2!1sro!2smd!4v1733500000000"
+                            width="100%" 
+                            height="480" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="rounded-3xl">
+                        </iframe>
+                    </div>
+                    
+                    <div class="text-center text-xs text-zinc-500 mt-6">
+                        Str. Ștefan cel Mare 143, Chișinău • Lângă Parcul Central
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div class="bg-black py-16">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="bg-gradient-to-r from-cyan-400 via-teal-300 to-cyan-400 text-zinc-950 rounded-3xl py-14 px-12 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="max-w-sm">
+                    <span class="font-medium">Pregătit să-ți salvezi dispozitivul?</span>
+                    <div class="text-3xl font-semibold tracking-tight mt-2">Adu-l la noi astăzi!</div>
+                </div>
+                <button onclick="smoothScrollTo('contact')" 
+                        class="bg-zinc-950 hover:bg-black text-white px-14 py-7 rounded-3xl text-lg font-medium flex-shrink-0 transition">
+                    Contactează echipa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black pt-20 pb-8">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-y-12">
+                <div>
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-7 h-7 bg-cyan-400 rounded-2xl flex items-center justify-center text-zinc-950 text-xl">📱</div>
+                        <span class="logo-font text-2xl font-bold tracking-tighter">GSM TECH</span>
+                    </div>
+                    <p class="text-xs text-zinc-500 mt-6 max-w-[160px]">
+                        Reparații profesionale de dispozitive mobile din 2018
+                    </p>
+                </div>
+                
+                <div>
+                    <div class="uppercase text-xs font-medium mb-6 text-zinc-400">Linkuri rapide</div>
+                    <div class="flex flex-col gap-y-4 text-sm">
+                        <a href="#servicii" onclick="smoothScrollTo('servicii')" class="hover:text-cyan-400 transition">Servicii</a>
+                        <a href="#accesorii" onclick="smoothScrollTo('accesorii')" class="hover:text-cyan-400 transition">Accesorii</a>
+                        <a href="#despre" onclick="smoothScrollTo('despre')" class="hover:text-cyan-400 transition">Despre noi</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="uppercase text-xs font-medium mb-6 text-zinc-400">Contact</div>
+                    <div class="flex flex-col gap-y-4 text-sm">
+                        <a href="tel:+37369123456" class="hover:text-cyan-400 transition">+373 69 123 456</a>
+                        <a href="#" class="hover:text-cyan-400 transition">office@gsmtech.md</a>
+                        <div class="text-zinc-400 text-xs">Chișinău, Moldova</div>
+                    </div>
+                </div>
+                
+                <div class="col-span-2 md:col-span-1">
+                    <div class="uppercase text-xs font-medium mb-6 text-zinc-400">Urmărește-ne</div>
+                    <div class="flex gap-5">
+                        <button class="w-9 h-9 border border-zinc-700 hover:border-cyan-400 rounded-2xl flex items-center justify-center transition">𝕏</button>
+                        <button class="w-9 h-9 border border-zinc-700 hover:border-cyan-400 rounded-2xl flex items-center justify-center transition">📘</button>
+                        <button class="w-9 h-9 border border-zinc-700 hover:border-cyan-400 rounded-2xl flex items-center justify-center transition">📷</button>
+                    </div>
+                    
+                    <div class="mt-16 text-[10px] text-zinc-500">
+                        © 2025 GSM Tech Repair<br>
+                        Toate drepturile rezervate.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-16 mt-16 border-t border-zinc-900 text-center text-xs text-zinc-500">
+                Design &amp; Dezvoltare • Site demonstrativ
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 bg-zinc-800 border border-cyan-400 text-cyan-300 rounded-3xl shadow-2xl px-6 py-4 flex items-center gap-x-3">
+        <span id="toast-text" class="text-sm font-medium"></span>
+    </div>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        function initializeTailwind() {
+            // Nothing extra needed
+        }
+        
+        // Smooth scroll function
+        function smoothScrollTo(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const navHeight = 80;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.scrollY - navHeight;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+            
+            // Close mobile menu if open
+            if (window.innerWidth < 768) {
+                const mobileMenu = document.getElementById('mobile-menu');
+                mobileMenu.classList.add('hidden');
+            }
+        }
+        
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+            
+            // Rotate hamburger icon
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            if (!mobileMenu.classList.contains('hidden')) {
+                hamburgerIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6h12v12" />
+                `;
+            } else {
+                hamburgerIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                `;
+            }
+        }
+        
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            toast.style.transform = 'translateY(20px)';
+            toast.style.opacity = '0';
+            
+            // Animate in
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                toast.style.transform = 'translateY(0)';
+                toast.style.opacity = '1';
+            }, 10);
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                toast.style.transform = 'translateY(20px)';
+                toast.style.opacity = '0';
+                
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 3000);
+        }
+        
+        // Fake phone call
+        function callNow() {
+            showToast('Apelare către +373 69 123 456...');
+            
+            // Simulate call after 1200ms
+            setTimeout(() => {
+                showToast('Mulțumim! Te vom suna în curând.');
+            }, 1600);
+        }
+        
+        // Scroll animations
+        function animateOnScroll() {
+            const fadeElements = document.querySelectorAll('.fade-up');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+            
+            fadeElements.forEach((el) => {
+                observer.observe(el);
+            });
+        }
+        
+        // Keyboard shortcuts
+        function handleKeys(e) {
+            if (e.metaKey && e.key === "k") {
+                e.preventDefault();
+                smoothScrollTo('contact');
+            }
+        }
+        
+        // Initialize everything
+        function initialize() {
+            // Tailwind ready
+            initializeTailwind();
+            
+            // Hamburger button
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            hamburgerBtn.addEventListener('click', toggleMobileMenu);
+            
+            // Animate on scroll
+            animateOnScroll();
+            
+            // Keyboard
+            document.addEventListener('keydown', handleKeys);
+            
+            // Make all nav links smooth
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').length > 1) {
+                        // Already handled by onclick in HTML
+                    }
+                });
+            });
+            
+            // Demo toast after 4200ms
+            setTimeout(() => {
+                if (window.scrollY < 400) {
+                    // showToast('Bine ai venit la GSM Tech Repair!');
+                }
+            }, 4200);
+            
+            // Make body scrollable
+            document.documentElement.style.scrollBehavior = 'smooth';
+            
+            // Footer year
+            console.log('%cGSM Tech Repair - Single file demo ready 🚀', 'color:#67e8f9; font-family:monospace');
+        }
+        
+        // Boot the app
+        window.onload = initialize;
+    </script>
+</body>
+</html>
